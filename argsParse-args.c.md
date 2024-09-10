@@ -2,7 +2,7 @@
 
 [Overview](https://github.com/RLH-2110/ImgEdit/wiki/argsParse-args.c#Overview)  
 [print_help](https://github.com/RLH-2110/ImgEdit/wiki/argsParse-args.c#print_help)  
-[fetch_flagArgs](https://github.com/RLH-2110/ImgEdit/wiki/argsParse-args.c#fetch_flagArgs)  
+[fetch_flag_arg_count](https://github.com/RLH-2110/ImgEdit/wiki/argsParse-args.c#fetch_flag_arg_count)  
 [append_arg](https://github.com/RLH-2110/ImgEdit/wiki/argsParse-args.c#append_arg)  
 [get_args](https://github.com/RLH-2110/ImgEdit/wiki/argsParse-args.c#get_args)  
 [Header](https://github.com/RLH-2110/ImgEdit/wiki/argsParse-args.c#Header)  
@@ -24,7 +24,7 @@ void print_help(char* argv0){
 }
 ```
 
-# fetch_flagArgs
+# fetch_flag_arg_count
 
 This function counts how man parameters are after a flag.  
 Examples:  
@@ -34,7 +34,7 @@ Examples:
 
 ```C
 /* counts how many parameters there are after a flag */
-int fetch_flagArgsCount(int argc, char*argv[], int firstIndex){
+int fetch_flag_arg_count(int argc, char*argv[], int firstIndex){
 	
 	int paramCount = 0;
 	int i = firstIndex;
@@ -127,7 +127,7 @@ void get_args(int argc, char*argv[]){
 
 				argumentFlags += flags_o;
 
-				if (fetch_flagArgsCount(argc,argv,argI+1) != 1){
+				if (fetch_flag_arg_count(argc,argv,argI+1) != 1){
 					puts("Error: flag -o only takes one argument!");
 					print_help(argv[0]);
 					exit(1);
@@ -140,7 +140,7 @@ void get_args(int argc, char*argv[]){
 
 				argumentFlags += flags_i;
 
-				result; result = fetch_flagArgsCount(argc,argv,argI+1);
+				result; result = fetch_flag_arg_count(argc,argv,argI+1);
 
 				if (result < 1){
 					puts("Error: flag -i needs at least one argument!");
