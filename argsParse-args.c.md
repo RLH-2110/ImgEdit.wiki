@@ -105,6 +105,9 @@ void appendArg(char *arg, char ***list, int *listC){
 
 This function iterates over all flags and saves the arguments contained within them.  
 It also provides error messages. 
+
+> [!NOTE]
+> You will find all the used definitions in [defines.h](https://github.com/RLH-2110/ImgEdit/wiki/defines.h#Flags)  
 ```C
 void getArgs(int argc, char*argv[]){
 	
