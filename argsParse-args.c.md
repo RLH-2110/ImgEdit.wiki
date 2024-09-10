@@ -3,8 +3,8 @@
 [Overview](https://github.com/RLH-2110/ImgEdit/wiki/argsParse-args.c#Overview)  
 [print_help](https://github.com/RLH-2110/ImgEdit/wiki/argsParse-args.c#print_help)  
 [fetch_flagArgs](https://github.com/RLH-2110/ImgEdit/wiki/argsParse-args.c#fetch_flagArgs)  
-[appendArg](https://github.com/RLH-2110/ImgEdit/wiki/argsParse-args.c#appendArg)  
-[getArgs](https://github.com/RLH-2110/ImgEdit/wiki/argsParse-args.c#getArgs)  
+[append_arg](https://github.com/RLH-2110/ImgEdit/wiki/argsParse-args.c#append_arg)  
+[get_args](https://github.com/RLH-2110/ImgEdit/wiki/argsParse-args.c#get_args)  
 [Header](https://github.com/RLH-2110/ImgEdit/wiki/argsParse-args.c#Header)  
 
 # Overview
@@ -49,7 +49,7 @@ int fetch_flagArgsCount(int argc, char*argv[], int firstIndex){
 }
 ```
 
-# appendArg
+# append_arg
 
 This function takes an argument, a pointer to a list of strings, and a pointer to the integer of the length of the list.  
 An argument in "-i test" would be 'test',  and '-i' would be the flag.  
@@ -60,11 +60,11 @@ We always add args to the list and exit if we can't.
 /* arg = pointer to the raw text of the argument, THIS POINER MUST STAY ALIVE FOR THE ENTIRE RUNTIME!
    list = a pointer to a char** like inputFiles
    listC = pointer to the count of how many elements are in the list */
-void appendArg(char *arg, char ***list, int *listC){
+void append_arg(char *arg, char ***list, int *listC){
 	int i;
 
 	if (!arg || !list){ /* if one param is NULL */
-		puts("ERROR: appendArg does not take NULL!");
+		puts("ERROR: append_arg does not take NULL!");
 		exit(1);
 	} 
 
@@ -74,7 +74,7 @@ void appendArg(char *arg, char ***list, int *listC){
 
 		*list = malloc(sizeof(char*));
 		if (*list == NULL){
-			puts("ERROR: appendArg is out of memory!");
+			puts("ERROR: append_arg is out of memory!");
 			exit(1);
 		}
 
@@ -87,7 +87,7 @@ void appendArg(char *arg, char ***list, int *listC){
 
 
 		if (*list == NULL){
-			puts("ERROR: appendArg is out of memory (realloc)!");
+			puts("ERROR: append_arg is out of memory (realloc)!");
 			exit(1);
 		}
 
@@ -101,7 +101,7 @@ void appendArg(char *arg, char ***list, int *listC){
 }
 ```
 
-# getArgs
+# get_args
 
 This function iterates over all flags and saves the arguments contained within them.  
 It also provides error messages. 
@@ -109,7 +109,7 @@ It also provides error messages.
 > [!NOTE]
 > You will find all the used definitions in [defines.h](https://github.com/RLH-2110/ImgEdit/wiki/defines.h#Flags)  
 ```C
-void getArgs(int argc, char*argv[]){
+void get_args(int argc, char*argv[]){
 	
 	int argI = 1; /* argument index, starts at first argument, ignores filename */
 	int i;
@@ -120,7 +120,7 @@ void getArgs(int argc, char*argv[]){
 		if (argv[argI][0] != '-') /* ignore if its not a flag */
 			continue;
 
-		switch (argv[argI][1]){ /*gets the second symbol of the flag. This is safe, because if the string is too small, then the code before catches it.*/
+		switch (argv[argI][1]){
 
 
 			case 'o':
@@ -149,7 +149,7 @@ void getArgs(int argc, char*argv[]){
 				}
 
 				for (i = 1;i <= result; i++){ /* starts at 1, becuase argI + 0 == -i */
-					appendArg(argv[argI + i],&inputFiles,&inputFilesC);
+					append_arg(argv[argI + i],&inputFiles,&inputFilesC);
 				}
 				break;
 
@@ -171,8 +171,8 @@ void getArgs(int argc, char*argv[]){
 
 # Header
 
-The header just exposes the function [getArgs](https://github.com/RLH-2110/ImgEdit/wiki/argsParse-args.c#getArgs) function:
+The header just exposes the function [get_args](https://github.com/RLH-2110/ImgEdit/wiki/argsParse-args.c#get_args) function:
 ```C
 /* gets all the arguments and sets the argument flags */
-void getArgs(int argc, char*argv[]);
+void get_args(int argc, char*argv[]);
 ```
