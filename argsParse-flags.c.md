@@ -1,13 +1,13 @@
 # Table of Contents
 
-[Overview](https://github.com/RLH-2110/ImgEdit/wiki/argsParse/flags.c#overview)  
-[Examples](https://github.com/RLH-2110/ImgEdit/wiki/argsParse/flags.c#code-examples)  
-[Header](https://github.com/RLH-2110/ImgEdit/wiki/argsParse/flags.c#header)  
+[Overview](https://github.com/RLH-2110/ImgEdit/wiki/argsParse-flags.c#overview)  
+[Examples](https://github.com/RLH-2110/ImgEdit/wiki/argsParse-flags.c#code-examples)  
+[Header](https://github.com/RLH-2110/ImgEdit/wiki/argsParse-flags.c#header)  
 
 # Overview
 
 This file only contains variables that will contain all the command line arguments.  
-It works together with [args.c](https://github.com/RLH-2110/ImgEdit/wiki/argsParse/args.c)
+It works together with [args.c](https://github.com/RLH-2110/ImgEdit/wiki/argsParse-args.c)
 
 # Code examples
 
