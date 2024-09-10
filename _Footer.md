@@ -1,0 +1,1 @@
+[Home](https://github.com/RLH-2110/ImgEdit/wiki)
