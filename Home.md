@@ -4,6 +4,19 @@
 > [!WARNING]
 > This documentation is not complete and the progamm is still in developent, so changes are to be expected.
 
-### TODO - Make this good
-All Defines are defined in defines.h  
-Argument parsing is done in the [argParse subdirectory](https://github.com/RLH-2110/ImgEdit/wiki/argParse-subdirectory)
+### Overview
+
+[***argParse subdirectory***](https://github.com/RLH-2110/ImgEdit/wiki/argParse-subdirectory)
+* Contains all files that handle argument parsing
+
+***defines.h*** 
+* Holds all the defines that are used, except those that are needed for compatibility
+
+***main.c***
+* The entry point of the program
+
+***compatibility.h***
+* Holds all defines needed for compatibility
+
+***Makefile, COMPDOS***
+* Used to compile the program
