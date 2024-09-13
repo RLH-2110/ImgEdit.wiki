@@ -32,10 +32,10 @@ The code is very simple, it checks the define that's set my the Makefile (or the
 #define OS_STRING "HAIKU"
 #define OS_POSIX
 #endif
-```
 
 #ifndef OS_STRING
 #define OS_STRING "UNKNOWN OS"
 #endif
 
 #endif
+```
