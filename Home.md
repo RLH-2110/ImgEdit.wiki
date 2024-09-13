@@ -15,8 +15,8 @@
 ***main.c***
 * The entry point of the program
 
-***compatibility.h***
-* Holds all defines needed for compatibility
+[***compat.h***](https://github.com/RLH-2110/ImgEdit/wiki/compat.h)
+* Holds all defines related with compatibility
 
 ***Makefile, COMPDOS***
 * Used to compile the program
