@@ -6,17 +6,20 @@
 
 ### Overview
 
-[***argParse subdirectory***](https://github.com/RLH-2110/ImgEdit/wiki/argParse-subdirectory)
-* Contains all files that handle argument parsing
-
 ***defines.h*** 
 * Holds all the defines that are used, except those that are needed for compatibility
+
+[***compat.h***](https://github.com/RLH-2110/ImgEdit/wiki/compat.h)
+* Holds all defines related with compatibility
 
 ***main.c***
 * The entry point of the program
 
-[***compat.h***](https://github.com/RLH-2110/ImgEdit/wiki/compat.h)
-* Holds all defines related with compatibility
+[***argParse subdirectory***](https://github.com/RLH-2110/ImgEdit/wiki/argParse-subdirectory)
+* Contains all files that handle argument parsing
+
+***comp subdirectory***
+* Contains further subdirectories for things that might change between operating systems. Like some like system things.
 
 ***Makefile, COMPDOS***
 * Used to compile the program
