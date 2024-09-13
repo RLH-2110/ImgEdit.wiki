@@ -6,6 +6,9 @@
 
 # Overview
 
+> [!NOTE]
+> I used strcat wrong. I fix it later and remove this code.
+
 strcat breaks on DOS, at least with my version of the compiler.  
 So I wrote my own version that should work on every OS.
 
