@@ -30,5 +30,5 @@
 ***comp subdirectory***
 * Contains further subdirectories for things that might change between operating systems. Like some like system things.
 
-***Makefile, COMPDOS***
+***Makefile, COMPDOS, COMPTEST***
 * Used to compile the program
