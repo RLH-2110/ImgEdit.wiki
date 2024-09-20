@@ -12,6 +12,10 @@
 This file contains functions to handle argument parsing.  
 It works together with [flags.c](https://github.com/RLH-2110/ImgEdit/wiki/argsParse-flags.c)
 
+# Function list:
+
+TODO
+
 # print_help
 
 This just prints the help screen and takes the program name as argument.
@@ -122,15 +126,27 @@ void get_args(int argc, char*argv[]){
 
 		switch (argv[argI][1]){
 
+			case 'l':
+
+				argumentFlags += flags_l;
+
+				if (fetch_flag_arg_count(argc,argv,argI+1) != 1){
+					fputs("Error: flag -l takes one argument!\n",logOut);
+					print_help(argv[0]);
+					error_exit(1);
+				}
+
+				logFile = argv[argI+1];
+				break;
 
 			case 'o':
 
 				argumentFlags += flags_o;
 
 				if (fetch_flag_arg_count(argc,argv,argI+1) != 1){
-					puts("Error: flag -o only takes one argument!");
+					fputs("Error: flag -o takes one argument!\n",logOut);
 					print_help(argv[0]);
-					exit(1);
+					error_exit(1);
 				}
 
 				outputFile = argv[argI+1];
@@ -140,12 +156,12 @@ void get_args(int argc, char*argv[]){
 
 				argumentFlags += flags_i;
 
-				result; result = fetch_flag_arg_count(argc,argv,argI+1);
+				result = fetch_flag_arg_count(argc,argv,argI+1);
 
 				if (result < 1){
-					puts("Error: flag -i needs at least one argument!");
+					fputs("Error: flag -i needs at least one argument!\n",logOut);
 					print_help(argv[0]);
-					exit(1);
+					error_exit(1);
 				}
 
 				for (i = 1;i <= result; i++){ /* starts at 1, becuase argI + 0 == -i */
@@ -162,7 +178,7 @@ void get_args(int argc, char*argv[]){
 			default:
 				printf("Error: unrecognized parameter: %s\n",argv[argI]);
 				print_help(argv[0]);
-				exit(1);
+				error_exit(1);
 				
 		}
 	}
