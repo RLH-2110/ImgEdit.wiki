@@ -12,8 +12,17 @@
 [***compat.h***](https://github.com/RLH-2110/ImgEdit/wiki/compat.h)
 * Holds all defines related with compatibility
 
+***setup.c***
+* things shared between main.c and test/tests.c
+
 ***main.c***
 * The entry point of the program
+
+***test/tests.c***
+* The entry point of the program if we try to test the code
+
+***[str.c](https://github.com/RLH-2110/ImgEdit/wiki/str.c)***
+* string functions that I implemented myself
 
 [***argParse subdirectory***](https://github.com/RLH-2110/ImgEdit/wiki/argParse-subdirectory)
 * Contains all files that handle argument parsing
