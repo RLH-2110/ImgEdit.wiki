@@ -14,11 +14,20 @@ It works together with [flags.c](https://github.com/RLH-2110/ImgEdit/wiki/argsPa
 
 # Function list:
 
-TODO
+Here is a list of all functions within this file, you can scroll down to see more details about them
+```C
+void print_help(char* argv0); /* prints help screen */
+void get_args(int argc, char*argv[]); /* gets all arguments and sets the correct flags and variables */
+int fetch_flag_arg_count(int argc, char*argv[], int firstIndex); /* gets the count of elements that belong to a flag*/
+void append_arg(char *arg, char ***list, int *listC); /* appends an argument to a list of strings*/
+```
 
 # print_help
 
-This just prints the help screen and takes the program name as argument.
+This just prints the help screen.  
+
+*args*:  
+* **argv0**: string of the progamm name
 ```C
 void print_help(char* argv0){
 	printf("Usage: %s [-o <output>] [-h] [-i <inputs>...]\n",argv0);
@@ -36,6 +45,12 @@ Examples:
 * "-i" = 0  
 * "-i test" = 1  
 
+*args*:  
+* **argc**: integer argument count for how many elements are in **\*argv[]**
+* **\*argv[]**: the argument vector from the progam start
+* **firstIndex**: the first index of **argv** to search at. (usually the flag you want to find the arguments of + 1)
+
+*returns*: integer with the amount of args behind the flag.
 ```C
 /* counts how many parameters there are after a flag */
 int fetch_flag_arg_count(int argc, char*argv[], int firstIndex){
@@ -60,6 +75,11 @@ An argument in "-i test" would be 'test',  and '-i' would be the flag.
   
 In this function we either create the list with malloc, if it's null, or we realloc and extend the list by 1.  
 We always add args to the list and exit if we can't.
+
+*args*:  
+* **\*arg**: pointer to the argument in the argument vector
+* **\*\*\*list**: the list of strings we want to appent the argument into
+* **\*listC**: the count of how many elelements are in **\*\*\*list**
 ```C
 /* arg = pointer to the raw text of the argument, THIS POINER MUST STAY ALIVE FOR THE ENTIRE RUNTIME!
    list = a pointer to a char** like inputFiles
@@ -109,6 +129,10 @@ void append_arg(char *arg, char ***list, int *listC){
 
 This function iterates over all flags and saves the arguments contained within them.  
 It also provides error messages. 
+
+*args:*  
+* **argc**: the count of how many elements are in **\*argv**
+* **\*argv**: the argument vector from the progam start
 
 > [!NOTE]
 > You will find all the used definitions in [defines.h](https://github.com/RLH-2110/ImgEdit/wiki/defines.h#Flags)  
