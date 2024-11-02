@@ -10,7 +10,12 @@
 # Overview
 
 This file contains functions to handle argument parsing.  
-It works together with [flags.c](https://github.com/RLH-2110/ImgEdit/wiki/argsParse-flags.c)
+It works together with [flags.c](https://github.com/RLH-2110/ImgEdit/wiki/argsParse-flags.c)  
+  
+If you want to add new tags, put them in the switch case of the get_args function, and then add help text in the print_help function.  
+Don't forget to add a define for the flag (defined in [defines.h](https://github.com/RLH-2110/ImgEdit/wiki/defines.h))  
+any other variables should be defined in [flags.c](https://github.com/RLH-2110/ImgEdit/wiki/argsParse-flags.c)
+
 
 # Function list:
 
